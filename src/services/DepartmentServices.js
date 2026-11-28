@@ -30,10 +30,20 @@ const useDepartments = () => {
         }
     }
 
+    const addDepartment = async (data) => {
+        try {
+            const result = await http.post("/departments", data)
+            return result.data
+        } catch (error) {
+            console.log("Probleme de sauvegarde", error)
+        }
+    }
+
     return {
         getAllDepartments,
         deleteDepartment,
-        getDepartmentById
+        getDepartmentById,
+        addDepartment
     }
 }
 
