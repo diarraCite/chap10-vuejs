@@ -12,7 +12,7 @@
             <div class="mb-3">
                 <label for="domaine" class="form-label">Domaine</label>
                 <select class="form-select" name="domaine" v-model="departement.domaine">
-                    <option selected value="">Open this select menu</option>
+                    <option selected value="">Choisir le domaine</option>
                     <option value="sciences">Sciences</option>
                     <option value="literature">Literature</option>
                     <option value="autre">Autre</option>
@@ -32,18 +32,18 @@ import { ref } from 'vue';
 import useDepartments from '@/services/DepartmentServices';
 import { useRouter } from 'vue-router';
 
-const router=useRouter()
+const router = useRouter()
 const { addDepartment } = useDepartments()
 
 const departement = ref({
     nom: null,
-    domaine: null,
+    domaine: "",
     histoire: null,
     image: null
 });
 const handleImage = (e) => {
     const file = e.target.files[0]
-    console.log("file",file)
+    // console.log("file", file)
     departement.value.image = file
 }
 
@@ -52,7 +52,7 @@ const handleSubmit = () => {
     for (let key in departement.value) {
         formData.append(key, departement.value[key])
     }
-    console.log("form data", formData)
+    // console.log("form data", formData)
     addDepartment(formData)
         .then(data => {
             console.log(data)
