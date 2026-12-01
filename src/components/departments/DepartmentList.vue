@@ -27,6 +27,7 @@
             </tbody>
 
         </table>
+        <button class="btn btn-primary" @click="goToAdd">Ajouter un departement</button>
     </main>
 </template>
 
@@ -46,6 +47,10 @@ onBeforeMount(() => {
 
 function goToUpdate(id){
     router.push(`/departments/${id}/edit`)
+}
+
+function goToAdd(){
+    router.push("/departments/add")
 }
 
 function removeDepartment(id){

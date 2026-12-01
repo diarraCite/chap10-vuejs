@@ -39,11 +39,21 @@ const useDepartments = () => {
         }
     }
 
+    const updateDepartment = async (id, data) => {
+        try {
+            const result = await http.put(`/departments/${id}`, data)
+            return result.data
+
+        } catch (error) {
+            console.log("Probleme de mise a jour", error)
+        }
+    }
     return {
         getAllDepartments,
         deleteDepartment,
         getDepartmentById,
-        addDepartment
+        addDepartment,
+        updateDepartment
     }
 }
 

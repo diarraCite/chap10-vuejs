@@ -8,9 +8,10 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/departments',
+      path: '/',
       name: 'department-list',
       component: DepartmentList,
+      alias: '/departments'
     },
     {
       path: '/departments/:id/edit',
@@ -26,6 +27,11 @@ const router = createRouter({
       path: '/departments/add',
       name: 'department-add',
       component: AddDepartment,
+    },
+    {
+      path: '/departments/:id/edit',
+      name: 'department-update',
+      component: UpdateDepartment,
     },
   ],
 })
