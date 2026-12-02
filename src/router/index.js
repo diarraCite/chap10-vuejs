@@ -3,6 +3,11 @@ import DepartmentList from '@/components/departments/DepartmentList.vue'
 import UpdateDepartment from '@/components/departments/UpdateDepartment.vue'
 import DepartmentDetails from '@/components/departments/DepartmentDetails.vue'
 import AddDepartment from '@/components/departments/AddDepartment.vue'
+import AddUser from '@/components/users/AddUser.vue'
+import UserList from '@/components/users/UserList.vue'
+import UpdateUser from '@/components/users/UpdateUser.vue'
+import UserDetails from '@/components/users/UserDetails.vue'
+import Login from '@/components/auth/Login.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -29,9 +34,29 @@ const router = createRouter({
       component: AddDepartment,
     },
     {
-      path: '/departments/:id/edit',
-      name: 'department-update',
-      component: UpdateDepartment,
+      path: '/users/:id/edit',
+      name: 'user-update',
+      component: UpdateUser ,
+    },
+    {
+      path: '/users',
+      name: 'user-list',
+      component: UserList,
+    },
+    {
+      path: '/users/add',
+      name: 'user-add',
+      component: AddUser,
+    },
+     {
+      path: '/users/:id/details',
+      name: 'user-details',
+      component: UserDetails,
+    },
+     {
+      path: '/login',
+      name: 'user-login',
+      component: Login,
     },
   ],
 })

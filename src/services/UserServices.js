@@ -14,8 +14,28 @@ const useUsers = () => {
         }
     }
 
+    const addUser = async (data) => {
+        try {
+            const result = await http.post("/users", data)
+            return result.data
+        } catch (err) {
+            console.log("erreur de creation de utilisateurs", err)
+        }
+    }
+
+     const deleteUser = async (id) => {
+        try {
+            const result = await http.delete(`/users/${id}`)
+            return result.data
+        } catch (err) {
+            console.log("erreur de suppression de l'utilisateur", err)
+        }
+    }
+
     return {
-        getAllUsers
+        getAllUsers,
+        addUser,
+        deleteUser
     }
 }
 

@@ -1,5 +1,7 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
+import { useUserStore } from './stores/auth'
+const { token, user } = useUserStore()
 </script>
 
 <template>
@@ -25,7 +27,9 @@ import { RouterLink, RouterView } from 'vue-router'
           </ul>
         </div>
       </div>
+       <div v-if="user.nom">Bienvenu {{ user.nom }}</div>
     </nav>
+   
   </header>
   <div class="wrapper">
     <RouterView />
