@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useUserStore = defineStore('auth', () => {
-  
+
   const user = ref({})
   const token = ref(null)
 
@@ -14,7 +14,12 @@ export const useUserStore = defineStore('auth', () => {
     token.value = val
   }
 
-  return { token, user, setToken, setUser }
+  function logout() {
+    setToken(null)
+    setUser({})
+  }
+
+  return { token, user, setToken, setUser, logout }
 }, {
   persist: true,
 })

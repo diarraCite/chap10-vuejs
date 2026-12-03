@@ -36,24 +36,35 @@ const router = createRouter({
     {
       path: '/users/:id/edit',
       name: 'user-update',
-      component: UpdateUser ,
+      component: UpdateUser,
     },
     {
       path: '/users',
       name: 'user-list',
       component: UserList,
+      meta: {
+        requiresAuth: true
+      }
     },
     {
       path: '/users/add',
       name: 'user-add',
       component: AddUser,
+      meta:{
+        requiresAuth:true,
+        role:"admin"
+      }
     },
-     {
+    {
       path: '/users/:id/details',
       name: 'user-details',
       component: UserDetails,
+        meta:{
+        requiresAuth:true,
+        role:"admin"
+      }
     },
-     {
+    {
       path: '/login',
       name: 'user-login',
       component: Login,

@@ -1,7 +1,34 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { useUserStore } from './stores/auth'
-const { token, user } = useUserStore()
+import { storeToRefs } from 'pinia'
+// const { token, user, logout } = storeToRefs(useUserStore())
+const store = useUserStore()
+
+const Logout = () => {
+  store.logout()
+  router.push("/login")
+}
+const login = () => {
+  router.push("/login")
+}
+const router = useRouter()
+
+router.beforeEach((to, from) => {
+
+  if (to.meta.requiresAuth && !store.token) {
+    return { name: 'user-login' }
+  }
+
+  if (to.meta.role && store.user?.role !== to.meta.role) {
+    return { name: 'department-list' }
+  }
+
+  // Empêcher un utilisateur connecté d'aller sur la page de login
+  if (to.name === 'user-login' && store.token) {
+    return { name: 'department-list' }
+  }
+})
 </script>
 
 <template>
@@ -27,9 +54,11 @@ const { token, user } = useUserStore()
           </ul>
         </div>
       </div>
-       <div v-if="user.nom">Bienvenu {{ user.nom }}</div>
+      <div class="info" v-if="store.user?.nom">Bienvenu {{ store.user?.nom }} <button class="btn btn-danger"
+          @click="Logout">Logout</button></div>
+      <div class="info" v-else><button class="btn btn-success" @click="login">Login</button></div>
     </nav>
-   
+
   </header>
   <div class="wrapper">
     <RouterView />
@@ -67,5 +96,9 @@ nav a {
 
 nav a:first-of-type {
   border: 0;
+}
+
+.info {
+  width: 30%;
 }
 </style>

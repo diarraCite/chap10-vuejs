@@ -22,7 +22,8 @@ import { useRouter } from 'vue-router';
 
 const router = useRouter()
 const { login } = useLogin()
-const { setToken, setUser } = useUserStore()
+const store = useUserStore()
+// const { setToken, setUser } = useUserStore()
 
 const user = ref({
     email: null,
@@ -35,9 +36,9 @@ const handleSubmit = () => {
     login(user.value)
         .then(data => {
             // console.log(data)
-            setToken(data.token)
-            setUser(data.user)
-            router.push("/users")
+            store.setToken(data.token)
+            store.setUser(data.user)
+            router.push("/")
         })
         .catch(err => console.log(err))
 

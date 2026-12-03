@@ -12,8 +12,14 @@
 }
 
 nav {
-  margin-top: 0!important;
+  margin-top: 0 !important;
+  
 }
+/* 
+.container-fluid {
+  width: 80% !important;
+  margin: 0;
+} */
 
 a,
 .green {
