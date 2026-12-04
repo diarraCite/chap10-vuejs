@@ -23,7 +23,7 @@ const useUsers = () => {
         }
     }
 
-     const deleteUser = async (id) => {
+    const deleteUser = async (id) => {
         try {
             const result = await http.delete(`/users/${id}`)
             return result.data
@@ -32,10 +32,30 @@ const useUsers = () => {
         }
     }
 
+    const updateUser = async (id, data) => {
+        try {
+            const result = await http.put(`/users/${id}`, data)
+            return result.data
+        } catch (err) {
+            console.log("erreur de mise a jour de l'utilisateur", err)
+        }
+    }
+
+    const getUserById = async (id) => {
+        try {
+            const result = await http.get(`/users/${id}`)
+            return result.data.data
+        } catch (err) {
+            console.log("erreur de lecture de l'utilisateur", err)
+        }
+    }
+
     return {
         getAllUsers,
         addUser,
-        deleteUser
+        deleteUser,
+        updateUser,
+        getUserById
     }
 }
 

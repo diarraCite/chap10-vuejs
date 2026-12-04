@@ -10,6 +10,7 @@
                 <input type="password" class="form-control" id="mdp" name="mot_de_passe" v-model="user.mot_de_passe">
             </div>
             <button type="submit" class="btn btn-primary">Connecter</button>
+            <RouterLink to="/users/add-or-update">Pas de compte? S'inscrire</RouterLink>
         </form>
     </main>
 </template>
@@ -18,7 +19,7 @@
 import { ref } from 'vue';
 import useLogin from '@/services/LoginService';
 import { useUserStore } from '@/stores/auth';
-import { useRouter } from 'vue-router';
+import { useRouter, RouterLink } from 'vue-router';
 
 const router = useRouter()
 const { login } = useLogin()
@@ -45,4 +46,12 @@ const handleSubmit = () => {
 }
 </script>
 
-<style lang="css" scoped></style>
+<style lang="css" scoped>
+button {
+    margin-right: 1em;
+}
+
+a {
+    text-decoration: none;
+}
+</style>

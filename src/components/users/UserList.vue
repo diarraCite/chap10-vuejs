@@ -50,11 +50,11 @@ onBeforeMount(() => {
 })
 
 function goToUpdate(id) {
-    router.push(`/users/${id}/edit`)
+    router.push(`/users/${id}/add-or-update`)
 }
 
 function goToAdd() {
-    router.push("/users/add")
+    router.push("/users/add-or-update")
 }
 
 function removeUser(id) {

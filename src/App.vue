@@ -16,11 +16,13 @@ const router = useRouter()
 
 router.beforeEach((to, from) => {
 
+  const roles = store.user?.Roles?.map(role => role?.titre)||[]
   if (to.meta.requiresAuth && !store.token) {
     return { name: 'user-login' }
   }
 
-  if (to.meta.role && store.user?.role !== to.meta.role) {
+  // if (to.meta.role && store.user?.role !== to.meta.role) {
+  if (to.meta.role && !roles.includes(to.meta.role)) {
     return { name: 'department-list' }
   }
 
@@ -49,7 +51,7 @@ router.beforeEach((to, from) => {
               <RouterLink to="/departments">Departements</RouterLink>
             </li>
             <li class="nav-item">
-              <RouterLink to="/users">Utilisateurs</RouterLink>
+              <RouterLink to="/users" v-if="store.token">Utilisateurs</RouterLink>
             </li>
           </ul>
         </div>

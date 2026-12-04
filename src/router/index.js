@@ -33,11 +33,11 @@ const router = createRouter({
       name: 'department-add',
       component: AddDepartment,
     },
-    {
-      path: '/users/:id/edit',
-      name: 'user-update',
-      component: UpdateUser,
-    },
+    // {
+    //   path: '/users/:id/edit',
+    //   name: 'user-update',
+    //   component: UpdateUser,
+    // },
     {
       path: '/users',
       name: 'user-list',
@@ -47,13 +47,13 @@ const router = createRouter({
       }
     },
     {
-      path: '/users/add',
+      path: '/users/:id?/add-or-update',
       name: 'user-add',
       component: AddUser,
-      meta:{
-        requiresAuth:true,
-        role:"admin"
-      }
+      // meta:{
+      //   requiresAuth:true,
+      //   // role:"admin"
+      // }
     },
     {
       path: '/users/:id/details',
