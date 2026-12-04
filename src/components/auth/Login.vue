@@ -54,4 +54,7 @@ button {
 a {
     text-decoration: none;
 }
+a:hover{
+    border-radius: 10px;
+}
 </style>
