@@ -8,6 +8,8 @@ import UserList from '@/components/users/UserList.vue'
 import UpdateUser from '@/components/users/UpdateUser.vue'
 import UserDetails from '@/components/users/UserDetails.vue'
 import Login from '@/components/auth/Login.vue'
+import AddRoleToUser from '@/components/users/AddRoleToUser.vue'
+import UserListBis from '@/components/users/UserListBis.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -41,7 +43,8 @@ const router = createRouter({
     {
       path: '/users',
       name: 'user-list',
-      component: UserList,
+      // component: UserList,
+      component:UserListBis,
       meta: {
         requiresAuth: true
       }
@@ -59,6 +62,15 @@ const router = createRouter({
       path: '/users/:id/details',
       name: 'user-details',
       component: UserDetails,
+        meta:{
+        requiresAuth:true,
+        role:"admin"
+      }
+    },
+    {
+      path: '/users/:id/roles',
+      name: 'user-roles',
+      component: AddRoleToUser,
         meta:{
         requiresAuth:true,
         role:"admin"

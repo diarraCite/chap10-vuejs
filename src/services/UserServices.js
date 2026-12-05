@@ -50,12 +50,22 @@ const useUsers = () => {
         }
     }
 
+    const addRoleToUser = async (id,data) => {
+        try {
+            const result = await http.post(`/users/${id}/roles`, data)
+            return result.data
+        } catch (err) {
+            console.log("erreur d'ajout de roles a l'utilisateur", err)
+        }
+    }
+
     return {
         getAllUsers,
         addUser,
         deleteUser,
         updateUser,
-        getUserById
+        getUserById,
+        addRoleToUser
     }
 }
 
