@@ -51,7 +51,7 @@ router.beforeEach((to, from) => {
               <RouterLink to="/departments">Departements</RouterLink>
             </li>
             <li class="nav-item">
-              <RouterLink to="/users" v-if="store.token">Utilisateurs</RouterLink>
+              <RouterLink to="/users" v-if="roles?.includes(to.meta.role)">Utilisateurs</RouterLink>
             </li>
           </ul>
         </div>
